@@ -122,7 +122,7 @@ export const IntroScreen: React.FC<IntroScreenProps> = ({
           </div>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form noValidate onSubmit={handleSubmit} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-semibold text-slate-300 mb-1">
@@ -192,8 +192,12 @@ export const IntroScreen: React.FC<IntroScreenProps> = ({
 
           <div className="pt-4 flex justify-end">
             <button
-              type="submit"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 font-extrabold text-sm sm:text-base shadow-lg shadow-emerald-950/60 hover:scale-[1.02] active:scale-[0.98] transition-all"
+              type="button"
+              onClick={() => {
+                playSuccessSound(audioEnabled);
+                onStart(profile);
+              }}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 font-extrabold text-sm sm:text-base shadow-lg shadow-emerald-950/60 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
             >
               <span>Iniciar Ato 1: O Termômetro Comportamental</span>
               <ArrowRight className="w-5 h-5" />
