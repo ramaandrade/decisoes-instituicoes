@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-scale: 1;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', sans-serif;
+  }
+  
+  body {
+    @apply bg-slate-950 text-slate-100 min-h-screen selection:bg-emerald-500 selection:text-slate-950;
+  }
+
+  /* High contrast mode */
+  body.high-contrast {
+    @apply bg-black text-white;
+  }
+  body.high-contrast .card-theme {
+    @apply bg-black border-2 border-white text-white shadow-none;
+  }
+  body.high-contrast button {
+    @apply border-2 border-white;
+  }
+  body.high-contrast .text-slate-400,
+  body.high-contrast .text-slate-300,
+  body.high-contrast .text-slate-500 {
+    @apply text-yellow-200;
+  }
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Pulse animation for highlights */
+@keyframes subtle-glow {
+  0%, 100% {
+    box-shadow: 0 0 15px -3px rgba(16, 185, 129, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 25px 2px rgba(16, 185, 129, 0.7);
+  }
+}
+
+.glow-active {
+  animation: subtle-glow 2.5s infinite;
+}
+
+/* Keyboard focus rings for WCAG accessibility */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid #10b981;
+  outline-offset: 2px;
+}
