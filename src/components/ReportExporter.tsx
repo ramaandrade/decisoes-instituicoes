@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Download, Printer, Award, Landmark, Brain, Shield, User, CheckCircle2, FileText, Sparkles } from 'lucide-react';
+import { Download, Printer, Award, Landmark, Brain, Shield, CheckCircle2, FileText, Sparkles } from 'lucide-react';
 import { SimulationState, StudentProfile } from '../types/simulation';
 import { act1Questions } from '../data/act1Data';
 import { act2Scenarios } from '../data/act2Data';
@@ -16,23 +16,15 @@ interface ReportExporterProps {
 
 export const ReportExporter: React.FC<ReportExporterProps> = ({
   state,
-  onUpdateProfile,
   audioEnabled
 }) => {
-  const [profile, setProfile] = useState<StudentProfile>(state.studentProfile);
   const [isDownloading, setIsDownloading] = useState(false);
-
-  const handleProfileChange = (key: keyof StudentProfile, val: string) => {
-    const updated = { ...profile, [key]: val };
-    setProfile(updated);
-    onUpdateProfile(updated);
-  };
 
   const handleDownloadPdf = () => {
     playSuccessSound(audioEnabled);
     setIsDownloading(true);
     try {
-      generateAcademicPdfReport({ ...state, studentProfile: profile });
+      generateAcademicPdfReport(state);
     } catch (err) {
       console.error('Error generating PDF:', err);
       alert('Houve um erro ao gerar o PDF. Você também pode usar a função Imprimir/Salvar como PDF do navegador.');
@@ -106,80 +98,7 @@ export const ReportExporter: React.FC<ReportExporterProps> = ({
           </div>
         </div>
 
-        {/* Student Identification Grid */}
-        <div className="p-5 rounded-2xl bg-slate-950/80 print:bg-slate-50 border border-slate-800 print:border-slate-300 space-y-4">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-emerald-400 print:text-emerald-800 flex items-center gap-2">
-            <User className="w-4 h-4" />
-            Dados de Identificação Acadêmica
-          </h3>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div>
-              <label className="block text-[11px] font-semibold text-slate-400 print:text-slate-700 mb-1">
-                Estudante:
-              </label>
-              <input
-                type="text"
-                value={profile.name}
-                onChange={e => handleProfileChange('name', e.target.value)}
-                placeholder="Seu nome completo"
-                className="w-full px-3 py-1.5 bg-slate-900 print:bg-white border border-slate-700 print:border-slate-300 rounded-lg text-xs sm:text-sm text-white print:text-black font-medium"
-              />
-            </div>
-
-            <div>
-              <label className="block text-[11px] font-semibold text-slate-400 print:text-slate-700 mb-1">
-                Matrícula / ID:
-              </label>
-              <input
-                type="text"
-                value={profile.studentId}
-                onChange={e => handleProfileChange('studentId', e.target.value)}
-                placeholder="Matrícula"
-                className="w-full px-3 py-1.5 bg-slate-900 print:bg-white border border-slate-700 print:border-slate-300 rounded-lg text-xs sm:text-sm text-white print:text-black font-medium"
-              />
-            </div>
-
-            <div>
-              <label className="block text-[11px] font-semibold text-slate-400 print:text-slate-700 mb-1">
-                Curso / Departamento:
-              </label>
-              <input
-                type="text"
-                value={profile.course}
-                onChange={e => handleProfileChange('course', e.target.value)}
-                placeholder="Curso"
-                className="w-full px-3 py-1.5 bg-slate-900 print:bg-white border border-slate-700 print:border-slate-300 rounded-lg text-xs sm:text-sm text-white print:text-black font-medium"
-              />
-            </div>
-
-            <div>
-              <label className="block text-[11px] font-semibold text-slate-400 print:text-slate-700 mb-1">
-                Universidade / Instituição:
-              </label>
-              <input
-                type="text"
-                value={profile.university}
-                onChange={e => handleProfileChange('university', e.target.value)}
-                placeholder="Instituição"
-                className="w-full px-3 py-1.5 bg-slate-900 print:bg-white border border-slate-700 print:border-slate-300 rounded-lg text-xs sm:text-sm text-white print:text-black font-medium"
-              />
-            </div>
-
-            <div className="sm:col-span-2">
-              <label className="block text-[11px] font-semibold text-slate-400 print:text-slate-700 mb-1">
-                Docente / Disciplina:
-              </label>
-              <input
-                type="text"
-                value={profile.professorName}
-                onChange={e => handleProfileChange('professorName', e.target.value)}
-                placeholder="Docente responsável"
-                className="w-full px-3 py-1.5 bg-slate-900 print:bg-white border border-slate-700 print:border-slate-300 rounded-lg text-xs sm:text-sm text-white print:text-black font-medium"
-              />
-            </div>
-          </div>
-        </div>
 
         {/* Section 1: Final Resilience Metrics */}
         <div className="space-y-3">
@@ -344,18 +263,7 @@ export const ReportExporter: React.FC<ReportExporterProps> = ({
           </div>
         </div>
 
-        {/* Section 7: Teacher Evaluation Box */}
-        <div className="p-5 rounded-2xl bg-slate-950/90 print:bg-slate-50 border-2 border-dashed border-slate-700 print:border-slate-400 space-y-3">
-          <h4 className="font-bold text-xs uppercase tracking-wider text-slate-300 print:text-slate-800">
-            Parecer de Avaliação Formativa & Nota Docente:
-          </h4>
-          <div className="h-16 border-b border-slate-800 print:border-slate-300" />
-          <div className="flex flex-wrap items-center justify-between gap-4 text-xs text-slate-400 print:text-slate-700">
-            <span>Nota Final: [ ______ / 10,0 ]</span>
-            <span>Data: _____ / _____ / _________</span>
-            <span>Assinatura do Docente: ____________________________________</span>
-          </div>
-        </div>
+
       </div>
     </div>
   );

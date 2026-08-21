@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Sparkles, Brain, Landmark, Cpu, ArrowRight, ShieldCheck, HelpCircle } from 'lucide-react';
+import React from 'react';
+import { Sparkles, Brain, Landmark, Cpu, ArrowRight, HelpCircle } from 'lucide-react';
 import { StudentProfile } from '../types/simulation';
 import { playClickSound, playSuccessSound } from '../utils/soundEffects';
 
@@ -12,17 +12,9 @@ interface IntroScreenProps {
 
 export const IntroScreen: React.FC<IntroScreenProps> = ({
   onStart,
-  initialProfile,
   audioEnabled,
   onOpenGlossary
 }) => {
-  const [profile, setProfile] = useState<StudentProfile>(initialProfile);
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    playSuccessSound(audioEnabled);
-    onStart(profile);
-  };
 
   return (
     <div className="max-w-5xl mx-auto space-y-8 animate-in fade-in duration-300">
@@ -106,104 +98,34 @@ export const IntroScreen: React.FC<IntroScreenProps> = ({
         </div>
       </div>
 
-      {/* Student Identification & Start Form */}
-      <div className="rounded-3xl bg-slate-900/90 border border-slate-800 p-6 sm:p-8 shadow-xl">
-        <div className="flex items-center gap-3 mb-6 pb-4 border-b border-slate-800">
-          <div className="p-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
-            <ShieldCheck className="w-5 h-5" />
-          </div>
-          <div>
-            <h2 className="text-lg font-bold text-white">
-              Identificação do Estudante / Grupo
-            </h2>
-            <p className="text-xs text-slate-400">
-              Estes dados serão incorporados no Relatório Acadêmico final gerado para avaliação da disciplina.
-            </p>
-          </div>
+      {/* Start Simulation Action Card */}
+      <div className="rounded-3xl bg-gradient-to-r from-slate-900 via-slate-900 to-indigo-950/60 border border-slate-800 p-6 sm:p-8 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div className="space-y-1 text-center sm:text-left">
+          <h2 className="text-lg sm:text-xl font-bold text-white">
+            Pronto para começar a simulação?
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-400">
+            Você passará pelos 3 Atos formativos analisando vieses cognitivos, crises econômicas e arranjos institucionais.
+          </p>
         </div>
 
-        <form noValidate onSubmit={handleSubmit} className="space-y-4">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">
-                Nome do Aluno(a) ou Grupo (Opcional):
-              </label>
-              <input
-                type="text"
-                placeholder="Ex: Maria Clara dos Santos"
-                value={profile.name}
-                onChange={e => setProfile({ ...profile, name: e.target.value })}
-                className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-sm text-slate-100 placeholder:text-slate-500 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-colors"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">
-                Matrícula / Código de Identificação (Opcional):
-              </label>
-              <input
-                type="text"
-                placeholder="Ex: 202401928"
-                value={profile.studentId}
-                onChange={e => setProfile({ ...profile, studentId: e.target.value })}
-                className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-sm text-slate-100 placeholder:text-slate-500 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-colors"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">
-                Curso / Graduação (Opcional):
-              </label>
-              <input
-                type="text"
-                placeholder="Ex: Ciências Econômicas / Administração / Direito"
-                value={profile.course}
-                onChange={e => setProfile({ ...profile, course: e.target.value })}
-                className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-sm text-slate-100 placeholder:text-slate-500 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-colors"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">
-                Universidade / Instituição (Opcional):
-              </label>
-              <input
-                type="text"
-                placeholder="Ex: UFRJ / USP / UFMG / UnB"
-                value={profile.university}
-                onChange={e => setProfile({ ...profile, university: e.target.value })}
-                className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-sm text-slate-100 placeholder:text-slate-500 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-colors"
-              />
-            </div>
-
-            <div className="sm:col-span-2">
-              <label className="block text-xs font-semibold text-slate-300 mb-1">
-                Nome do Professor(a) / Disciplina (Opcional):
-              </label>
-              <input
-                type="text"
-                placeholder="Ex: Prof. Dr. Silva — Economia Comportamental e Instituições"
-                value={profile.professorName}
-                onChange={e => setProfile({ ...profile, professorName: e.target.value })}
-                className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-sm text-slate-100 placeholder:text-slate-500 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-colors"
-              />
-            </div>
-          </div>
-
-          <div className="pt-4 flex justify-end">
-            <button
-              type="button"
-              onClick={() => {
-                playSuccessSound(audioEnabled);
-                onStart(profile);
-              }}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 font-extrabold text-sm sm:text-base shadow-lg shadow-emerald-950/60 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
-            >
-              <span>Iniciar Ato 1: O Termômetro Comportamental</span>
-              <ArrowRight className="w-5 h-5" />
-            </button>
-          </div>
-        </form>
+        <button
+          type="button"
+          onClick={() => {
+            playSuccessSound(audioEnabled);
+            onStart({
+              name: '',
+              studentId: '',
+              course: '',
+              university: '',
+              professorName: ''
+            });
+          }}
+          className="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 font-extrabold text-sm sm:text-base shadow-lg shadow-emerald-950/60 hover:scale-[1.03] active:scale-[0.98] transition-all cursor-pointer"
+        >
+          <span>Iniciar Ato 1: O Termômetro Comportamental</span>
+          <ArrowRight className="w-5 h-5" />
+        </button>
       </div>
     </div>
   );

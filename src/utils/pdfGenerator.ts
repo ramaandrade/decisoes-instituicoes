@@ -54,40 +54,7 @@ export function generateAcademicPdfReport(state: SimulationState): void {
 
   y += 28;
 
-  // Student Info Box
-  doc.setFillColor(248, 250, 252);
-  doc.setDrawColor(203, 213, 225);
-  doc.roundedRect(margin, y, contentWidth, 26, 2, 2, 'FD');
-
-  doc.setFontSize(9);
-  doc.setTextColor(15, 23, 42);
-
-  doc.setFont('helvetica', 'bold');
-  doc.text('Estudante:', margin + 4, y + 7);
-  doc.setFont('helvetica', 'normal');
-  doc.text(state.studentProfile.name || 'Não informado', margin + 24, y + 7);
-
-  doc.setFont('helvetica', 'bold');
-  doc.text('Matrícula / ID:', margin + 105, y + 7);
-  doc.setFont('helvetica', 'normal');
-  doc.text(state.studentProfile.studentId || 'N/A', margin + 130, y + 7);
-
-  doc.setFont('helvetica', 'bold');
-  doc.text('Curso / Dep.:', margin + 4, y + 14);
-  doc.setFont('helvetica', 'normal');
-  doc.text(state.studentProfile.course || 'Ciências Sociais Aplicadas', margin + 28, y + 14);
-
-  doc.setFont('helvetica', 'bold');
-  doc.text('Universidade:', margin + 105, y + 14);
-  doc.setFont('helvetica', 'normal');
-  doc.text(state.studentProfile.university || 'Instituição de Ensino Superior', margin + 130, y + 14);
-
-  doc.setFont('helvetica', 'bold');
-  doc.text('Docente / Avaliador:', margin + 4, y + 21);
-  doc.setFont('helvetica', 'normal');
-  doc.text(state.studentProfile.professorName || 'Orientador da Disciplina', margin + 38, y + 21);
-
-  y += 32;
+  y += 10;
 
   // Final Metrics Summary
   checkPageBreak(30);
@@ -306,24 +273,7 @@ export function generateAcademicPdfReport(state: SimulationState): void {
 
   y += 33;
 
-  // Teacher Evaluation Box
-  checkPageBreak(30);
-  doc.setFillColor(248, 250, 252);
-  doc.setDrawColor(148, 163, 184);
-  doc.roundedRect(margin, y, contentWidth, 25, 1, 1, 'FD');
-
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(9);
-  doc.setTextColor(15, 23, 42);
-  doc.text('Espaço para Parecer do Docente e Avaliação Formativa:', margin + 4, y + 6);
-
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(8);
-  doc.setTextColor(100, 116, 139);
-  doc.text('Nota / Conceito: [ _____ / 10 ]      Data da Correção: ____/____/________', margin + 4, y + 13);
-  doc.text('Assinatura do Docente: ____________________________________________________', margin + 4, y + 20);
-
   // Save the PDF
-  const filename = `relatorio_decisoes_instituicoes_${(state.studentProfile.name || 'aluno').toLowerCase().replace(/\s+/g, '_')}.pdf`;
+  const filename = 'relatorio_decisoes_instituicoes.pdf';
   doc.save(filename);
 }
