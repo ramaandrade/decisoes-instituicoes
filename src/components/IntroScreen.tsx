@@ -126,11 +126,10 @@ export const IntroScreen: React.FC<IntroScreenProps> = ({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-semibold text-slate-300 mb-1">
-                Nome Completo do Aluno(a): *
+                Nome do Aluno(a) ou Grupo (Opcional):
               </label>
               <input
                 type="text"
-                required
                 placeholder="Ex: Maria Clara dos Santos"
                 value={profile.name}
                 onChange={e => setProfile({ ...profile, name: e.target.value })}
@@ -140,7 +139,7 @@ export const IntroScreen: React.FC<IntroScreenProps> = ({
 
             <div>
               <label className="block text-xs font-semibold text-slate-300 mb-1">
-                Matrícula / Código de Identificação:
+                Matrícula / Código de Identificação (Opcional):
               </label>
               <input
                 type="text"
@@ -153,11 +152,10 @@ export const IntroScreen: React.FC<IntroScreenProps> = ({
 
             <div>
               <label className="block text-xs font-semibold text-slate-300 mb-1">
-                Curso / Graduação: *
+                Curso / Graduação (Opcional):
               </label>
               <input
                 type="text"
-                required
                 placeholder="Ex: Ciências Econômicas / Administração / Direito"
                 value={profile.course}
                 onChange={e => setProfile({ ...profile, course: e.target.value })}
@@ -167,11 +165,10 @@ export const IntroScreen: React.FC<IntroScreenProps> = ({
 
             <div>
               <label className="block text-xs font-semibold text-slate-300 mb-1">
-                Universidade / Instituição: *
+                Universidade / Instituição (Opcional):
               </label>
               <input
                 type="text"
-                required
                 placeholder="Ex: UFRJ / USP / UFMG / UnB"
                 value={profile.university}
                 onChange={e => setProfile({ ...profile, university: e.target.value })}
@@ -181,7 +178,7 @@ export const IntroScreen: React.FC<IntroScreenProps> = ({
 
             <div className="sm:col-span-2">
               <label className="block text-xs font-semibold text-slate-300 mb-1">
-                Nome do Professor(a) / Disciplina:
+                Nome do Professor(a) / Disciplina (Opcional):
               </label>
               <input
                 type="text"
